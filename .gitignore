@@ -14,5 +14,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# md files
+# md / local agent files
 AGENTS.md
+.agents/
