@@ -13,3 +13,6 @@ Thumbs.db
 # Editor folders
 .vscode/
 .idea/
+
+# md files
+AGENTS.md
