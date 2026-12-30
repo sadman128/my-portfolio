@@ -2172,6 +2172,20 @@ a.discord-conn-pill:hover {
   flex-wrap: wrap;
 }
 
+.footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.view-count {
+  font-size: 0.76rem;
+  color: var(--text-3);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+
 .footer-links {
   display: flex;
   align-items: center;

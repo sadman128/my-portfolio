@@ -436,3 +436,25 @@ if (contactForm) {
 // Year stamp
 const yr = document.getElementById('year');
 if (yr) yr.textContent = String(new Date().getFullYear());
+
+// Dynamic view counter (Abacus) — session-deduped so refreshes don't spam /hit
+// ponytail: third-party public counter with display offset of 100;
+// upgrade path: move to Upstash Redis behind /api/views for owned analytics.
+(function initViewCounter() {
+  const el = document.getElementById('view-count');
+  if (!el) return;
+  const BASE_OFFSET = 100;
+  const key = 'sadman128-portfolio/views';
+  const counted = sessionStorage.getItem('pv_counted') === '1';
+  const endpoint = `https://abacus.jasoncameron.dev/${counted ? 'get' : 'hit'}/${key}`;
+
+  fetch(endpoint, { signal: AbortSignal.timeout(4000) })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || typeof d.value !== 'number') return;
+      if (!counted) sessionStorage.setItem('pv_counted', '1');
+      el.textContent = `${(BASE_OFFSET + d.value).toLocaleString()} views`;
+      el.hidden = false;
+    })
+    .catch(() => {});
+})();
