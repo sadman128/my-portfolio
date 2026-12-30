@@ -1,0 +1,15 @@
+# Your credentials - never commit these
+js/config.js
+.env
+.env*.local
+
+# Local historical snapshots (contain old config.js copies)
+commits/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
